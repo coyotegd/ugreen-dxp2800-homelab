@@ -1,0 +1,15 @@
+# Home Assistant — Reverse Proxy Trust Configuration
+#
+# Add this block to your configuration.yaml (top level, not nested).
+# Required when accessing HA through Nginx Proxy Manager or any reverse proxy.
+# Without it, HA returns 400: Bad Request on proxied connections.
+#
+# Adjust trusted_proxies CIDRs to match your network:
+#   - 172.16.0.0/12   = Docker bridge networks (NPM container)
+#   - 192.168.1.0/24  = LAN subnet (adjust to your subnet)
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 172.16.0.0/12
+    - 192.168.1.0/24
